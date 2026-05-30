@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAM SAMMARD - Ground Control Station</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <img src="team-logo.png" alt="TEAM SAMMARD Logo" class="team-logo">
+                <div class="team-info">
+                    <h1>TEAM SAMMARD</h1>
+                    <p class="developer-info">Developed by: Pratham Garg</p>
+                </div>
+                <div class="connection-status">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <span id="statusText">DISCONNECTED</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="gcs-main">
+            <!-- System Status Panel -->
+            <section class="system-status-panel">
+                <h2>System Status</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <label>Connection Status:</label>
+                        <span id="connectionStatus" class="status-value disconnected">OFFLINE</span>
+                    </div>
+                    <div class="status-item">
+                        <label>System Power:</label>
+                        <span id="systemPower" class="status-value">STANDBY</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Flight Status:</label>
+                        <span id="flightStatus" class="status-value">IDLE</span>
+                    </div>
+                    <div class="status-item">
+                        <label>Mission Time:</label>
+                        <span id="missionTime" class="status-value">00:00:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Telemetry Display -->
+            <section class="telemetry-panel">
+                <h2>Telemetry Data</h2>
+                <div class="telemetry-grid">
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Altitude</div>
+                        <div class="telemetry-value" id="altitude">--.-- m</div>
+                        <div class="telemetry-unit">meters</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Velocity</div>
+                        <div class="telemetry-value" id="velocity">--.-- m/s</div>
+                        <div class="telemetry-unit">meters/second</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Temperature</div>
+                        <div class="telemetry-value" id="temperature">--.--°C</div>
+                        <div class="telemetry-unit">celsius</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Battery Voltage</div>
+                        <div class="telemetry-value" id="batteryVoltage">--.-- V</div>
+                        <div class="telemetry-unit">volts</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Latitude</div>
+                        <div class="telemetry-value" id="latitude">--.------°</div>
+                        <div class="telemetry-unit">degrees</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Longitude</div>
+                        <div class="telemetry-value" id="longitude">--.------°</div>
+                        <div class="telemetry-unit">degrees</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Acceleration</div>
+                        <div class="telemetry-value" id="acceleration">--.-- m/s²</div>
+                        <div class="telemetry-unit">meters/sec²</div>
+                    </div>
+                    <div class="telemetry-item">
+                        <div class="telemetry-label">Pressure</div>
+                        <div class="telemetry-value" id="pressure">---.- hPa</div>
+                        <div class="telemetry-unit">hectopascals</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Command Interface -->
+            <section class="command-panel">
+                <h2>Command Interface</h2>
+                <div class="command-buttons">
+                    <button id="connectBtn" class="cmd-btn cmd-connect">CONNECT</button>
+                    <button id="armBtn" class="cmd-btn cmd-arm" disabled>ARM SYSTEM</button>
+                    <button id="disarmBtn" class="cmd-btn cmd-disarm" disabled>DISARM SYSTEM</button>
+                    <button id="launchBtn" class="cmd-btn cmd-launch" disabled>LAUNCH</button>
+                    <button id="abortBtn" class="cmd-btn cmd-abort" disabled>ABORT MISSION</button>
+                    <button id="resetBtn" class="cmd-btn cmd-reset">RESET SYSTEM</button>
+                </div>
+                <div class="arming-indicator">
+                    <p>Arming Status: <span id="armingStatus" class="arm-status">DISARMED</span></p>
+                </div>
+            </section>
+
+            <!-- Log/Console Area -->
+            <section class="console-panel">
+                <div class="console-header">
+                    <h2>System Log</h2>
+                    <button id="clearLogBtn" class="clear-log-btn">Clear Log</button>
+                </div>
+                <div class="console-log" id="consoleLogs">
+                    <div class="log-entry system-log">[SYSTEM] Ground Control Station initialized - Ready for operations</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="gcs-footer">
+            <p>&copy; 2026 TEAM SAMMARD - Rocketry Control System | Last Update: <span id="lastUpdate">--:--:--</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
